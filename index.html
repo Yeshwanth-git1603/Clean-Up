@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Room Work Logger</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Room Work Tracker</p>
+        <h1>Capture what you did in your room</h1>
+        <p>Upload a photo, add your name, and save the completed task with time and location.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-content">
+          <strong>Fast, friendly, and interactive</strong>
+          <p>Use your phone camera or upload an image. See all your recorded tasks instantly.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="form-section">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Log a new room task</h2>
+            <p>Tell us who did it, what activity it was, and add a picture.</p>
+          </div>
+          <form id="task-form" class="task-form">
+            <label>
+              Your Name
+              <input type="text" id="user-name" placeholder="E.g. Alex" required />
+            </label>
+            <label>
+              Activity
+              <input type="text" id="activity" placeholder="Cleaning / Washing / Organizing" required />
+            </label>
+            <label class="file-upload">
+              <span>Take or upload a picture</span>
+              <input type="file" id="photo-input" accept="image/*" capture="environment" required />
+            </label>
+            <div class="preview-panel hidden" id="preview-panel">
+              <img id="photo-preview" alt="Selected task photo preview" />
+              <p class="preview-text">Photo ready to save.</p>
+            </div>
+          <div class="info-grid">
+              <div class="info-item">
+                <span>Current Time</span>
+                <strong id="current-time">--:--</strong>
+              </div>
+              <div class="info-item">
+                <span>Location</span>
+                <strong id="location-text">Waiting for permission...</strong>
+              </div>
+              <div class="info-item">
+                <span>Storage</span>
+                <strong id="storage-status">Local</strong>
+              </div>
+            </div>
+            <button type="submit" class="primary-button">Save Task</button>
+            <p class="hint">Your entries are stored locally in your browser.</p>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Work pictures</h2>
+            <p>Upload photos separately so every picture is stored in the work gallery.</p>
+          </div>
+          <div class="task-form">
+            <label class="file-upload">
+              <span>Upload work picture</span>
+              <input type="file" id="work-picture-input" accept="image/*" capture="environment" />
+            </label>
+            <div class="preview-panel hidden" id="picture-preview-panel">
+              <img id="work-picture-preview" alt="Work picture preview" />
+              <p class="preview-text">Ready to save your work photo.</p>
+            </div>
+            <div class="button-group">
+              <button type="button" id="save-picture-button" class="secondary-button">Save Work Picture</button>
+              <button type="button" id="upload-firebase-button" class="secondary-button firebase-button" disabled>Upload to Cloud</button>
+            </div>
+            <p class="hint">Saved work pictures are kept in a separate gallery for easy review.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="records-section">
+        <div class="records-header">
+          <h2>My Records</h2>
+          <p>View your saved room tasks and work pictures here.</p>
+          <div class="tab-buttons">
+            <button id="tab-tasks" class="tab-button active" data-tab="tasks">Recent room tasks</button>
+            <button id="tab-pictures" class="tab-button" data-tab="pictures">Work pics</button>
+          </div>
+        </div>
+        <div id="tasks-container" class="tab-content active">
+          <div id="records-list" class="records-list"></div>
+        </div>
+        <div id="pictures-container" class="tab-content">
+          <div id="gallery-list" class="records-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-storage.js"></script>
+  
+  <script src="script.js"></script>
+</body>
+</html>
